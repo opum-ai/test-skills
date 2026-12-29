@@ -5,6 +5,11 @@ description: "Use this skill to diagnose the health of a whole existing test sui
 
 # test-audit
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Agent-grown test suites fail in a recognizable way. Every change adds tests, nothing
 removes them, and the suite fills with copies, mocks of internals and assertions that
 cannot fail. CI slows and flakes, refactors break hundreds of tests, and the extra
@@ -22,7 +27,8 @@ It does not delete anything. That is `test-reduce`, and it starts from this repo
 ## The engine: `tmx`
 
 `scripts/tmx.py` is stdlib-only Python 3.9+. Siblings reach it at
-`${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py`. Set `T=${CLAUDE_SKILL_DIR}/scripts/tmx.py`.
+`<skill-dir>/../test-audit/scripts/tmx.py`. Set `T="<skill-dir>/scripts/tmx.py"`
+and run it as `python3 "$T" <command>`.
 
 | Command | What it gives you |
 |---|---|

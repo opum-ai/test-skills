@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 Incremental TDD with agents is locally rational and globally ruinous. Each test is
 reasonable on its own, but nothing ever asks whether the suite as a whole still pays for
 itself. The fix is the one spec-kit applied to design: agree the rules **before** the work,

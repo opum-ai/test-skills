@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 "We have 40 tests for `parse_duration`" says nothing. "`parse_duration` is complete under this
 partition model at 2-way strength, a property kills every mutant the 40 examples killed, and
 3 anchors remain" is a claim someone can check, and it justifies deleting 37 tests.

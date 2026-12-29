@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 Deleting tests is easy. Deleting tests *safely* is the job. Every reduction here is backed
 by evidence a reviewer can check, and it moves in reversible stages:
 

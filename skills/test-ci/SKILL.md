@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 When agents raise the change rate, CI becomes the bottleneck. The usual responses (bigger
 runners, retries, `@skip("flaky")`) make CI slower, less trusted, or both. The DORA
 research is blunt: feedback within about 10 minutes, no tolerance for flaky tests, and "ten

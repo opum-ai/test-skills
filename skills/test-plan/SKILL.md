@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 Incremental TDD adds one test per thought and deletes none. After a hundred changes the
 suite is a transcript of every thought anyone had. The cure is to **plan the test set
 from the behavior space before writing any test**. Then TDD writes tests *toward the
@@ -101,7 +104,7 @@ first message.
      source:
      ```bash
      T="<skill-dir>/../test-audit/scripts/tmx.py"
-     python3 "$T" collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
+     <project-python> "$T" collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
      python3 "$T" score .tmx/change.json --survivors
      ```
      Every new test should kill at least one mutant no older test kills (Article V). For

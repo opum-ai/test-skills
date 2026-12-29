@@ -10,6 +10,9 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder.
 
+Where this skill or its references write `tmx <command>`, run
+`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+
 Agent-grown test suites fail in a recognizable way. Every change adds tests, nothing
 removes them, and the suite fills with copies, mocks of internals and assertions that
 cannot fail. CI slows and flakes, refactors break hundreds of tests, and the extra

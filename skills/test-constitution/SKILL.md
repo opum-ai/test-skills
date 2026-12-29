@@ -5,6 +5,11 @@ description: Set up (or amend) a project's test constitution - governance rules 
 
 # test-constitution
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Incremental TDD with agents is locally rational and globally ruinous. Each test is
 reasonable on its own, but nothing ever asks whether the suite as a whole still pays for
 itself. The fix is the one spec-kit applied to design: agree the rules **before** the work,
@@ -53,7 +58,7 @@ The deliverable is four files and one CI step:
 3. **Adopt.** First run the suite once with JUnit output. The day-one budget must count
    parametrized rows, which a static count cannot. Then:
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/adopt.py --root . --src <src-root> \
+   python3 "<skill-dir>/scripts/adopt.py" --root . --src <src-root> \
      --critical '<glob>' [--critical '<glob>'] --rigor R3 --critical-rigor R4 \
      --junit report.xml [--max-tests N] [--max-seconds S] \
      --agents CLAUDE.md[,AGENTS.md] [--codeowners @org/test-owners]
@@ -76,7 +81,7 @@ The deliverable is four files and one CI step:
    Record any genuine exception in the amendment log with its reason.
 4. **Baseline and gate.**
    - Run the suite with JUnit output, then
-     `python3 ${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py baseline --junit <xml>`.
+     `python3 "<skill-dir>/../test-audit/scripts/tmx.py" baseline --junit <xml>`.
      Use `--matrix` too if a kill matrix exists.
    - Refresh the baseline **in the same change that moves the count**. With `--base` and a JUnit
      report, the gate measures the base commit's own collection (a `pytest --collect-only` over a

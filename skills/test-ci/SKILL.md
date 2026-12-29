@@ -12,7 +12,8 @@ the quotes: commands run from the user's project, not from this folder. A short 
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
 `<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
-`tmx <command>`, run `python3 "<tmx>" <command>`.
+`tmx <command>`, run `python3 "<tmx>" <command>`;
+for `collect-pytest`, use the Python that runs the project's tests in place of `python3`.
 
 When agents raise the change rate, CI becomes the bottleneck. The usual responses (bigger
 runners, retries, `@skip("flaky")`) make CI slower, less trusted, or both. The DORA

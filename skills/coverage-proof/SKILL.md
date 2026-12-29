@@ -12,7 +12,8 @@ the quotes: commands run from the user's project, not from this folder. A short 
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
 `<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
-`tmx <command>`, run `python3 "<tmx>" <command>`.
+`tmx <command>`, run `python3 "<tmx>" <command>`;
+for `collect-pytest`, use the Python that runs the project's tests in place of `python3`.
 
 "We have 40 tests for `parse_duration`" says nothing. "`parse_duration` is complete under this
 partition model at 2-way strength, a property kills every mutant the 40 examples killed, and

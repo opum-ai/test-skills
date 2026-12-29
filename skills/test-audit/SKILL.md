@@ -12,7 +12,8 @@ the quotes: commands run from the user's project, not from this folder. A short 
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
 `<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
-`tmx <command>`, run `python3 "<tmx>" <command>`.
+`tmx <command>`, run `python3 "<tmx>" <command>`;
+for `collect-pytest`, use the Python that runs the project's tests in place of `python3`.
 
 Agent-grown test suites fail in a recognizable way. Every change adds tests, nothing
 removes them, and the suite fills with copies, mocks of internals and assertions that

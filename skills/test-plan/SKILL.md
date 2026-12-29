@@ -7,11 +7,12 @@ description: Plan and write the smallest test set that adequately verifies a new
 
 **This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
 one on your "Base directory for this skill" line, or, without that line, the folder of the
-SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
-the quotes: commands run from the user's project, not from this folder.
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
 
-Where this skill or its references write `tmx <command>`, run
-`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+`<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
+`tmx <command>`, run `python3 "<tmx>" <command>`.
 
 Incremental TDD adds one test per thought and deletes none. After a hundred changes the
 suite is a transcript of every thought anyone had. The cure is to **plan the test set
@@ -102,10 +103,10 @@ first message.
      in the report.
    - **Admission check.** Measure the new tests' marginal value with mutation on the changed
      source:
+     `<project-python>` is the Python that runs the project's tests.
      ```bash
-     T="<skill-dir>/../test-audit/scripts/tmx.py"
-     <project-python> "$T" collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
-     python3 "$T" score .tmx/change.json --survivors
+     <project-python> "<tmx>" collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
+     python3 "<tmx>" score .tmx/change.json --survivors
      ```
      Every new test should kill at least one mutant no older test kills (Article V). For
      **data-only additions**, such as a new tax region or rate row, the new literal is itself

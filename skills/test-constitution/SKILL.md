@@ -7,11 +7,12 @@ description: Set up (or amend) a project's test constitution - governance rules 
 
 **This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
 one on your "Base directory for this skill" line, or, without that line, the folder of the
-SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
-the quotes: commands run from the user's project, not from this folder.
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
 
-Where this skill or its references write `tmx <command>`, run
-`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+`<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
+`tmx <command>`, run `python3 "<tmx>" <command>`.
 
 Incremental TDD with agents is locally rational and globally ruinous. Each test is
 reasonable on its own, but nothing ever asks whether the suite as a whole still pays for

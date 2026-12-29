@@ -7,11 +7,12 @@ description: "Turn \"are these tests enough?\" and \"can these tests go?\" into 
 
 **This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
 one on your "Base directory for this skill" line, or, without that line, the folder of the
-SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
-the quotes: commands run from the user's project, not from this folder.
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
 
-Where this skill or its references write `tmx <command>`, run
-`python3 "<skill-dir>/../test-audit/scripts/tmx.py" <command>`.
+`<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
+`tmx <command>`, run `python3 "<tmx>" <command>`.
 
 "We have 40 tests for `parse_duration`" says nothing. "`parse_duration` is complete under this
 partition model at 2-way strength, a property kills every mutant the 40 examples killed, and
@@ -30,17 +31,15 @@ Every claim has three parts. A claim missing any part is a guess:
    sanity config fails, or its bug toggle fails. This is the discipline proof-skills
    applies to every model (ADR-0003 there).
 
-`T="<skill-dir>/../test-audit/scripts/tmx.py"`.
-
 ## The evidence ladder
 
 Pick the weakest rung that answers the question. Cost rises as you climb.
 
 | Rung | Claim it supports | How | Tool |
 |---|---|---|---|
-| 1. **Kill-set certificate** | "Removing these tests loses no fault detection **within this mutant scope**." | The set cover over the kill matrix, independently verified | `python3 "$T" analyze`, `python3 "$T" verify`, `python3 "$T" compare` |
-| 2. **Partition completeness** | "Every class and every t-way class combination is exercised, so under uniformity the suite equals the exhaustive product." | Declare the model and check covering; generate the minimum rows | `python3 "$T" covering model.json --strength t [--generate]` |
-| 3. **Property subsumption** | "This property checks everything these N examples checked." | Every example's input lies in the generator's domain, and the property's kills ⊇ the examples' kills | `python3 "$T" subsumes matrix.json --by '<property>' --tests '<examples>'` |
+| 1. **Kill-set certificate** | "Removing these tests loses no fault detection **within this mutant scope**." | The set cover over the kill matrix, independently verified | `python3 "<tmx>" analyze`, `python3 "<tmx>" verify`, `python3 "<tmx>" compare` |
+| 2. **Partition completeness** | "Every class and every t-way class combination is exercised, so under uniformity the suite equals the exhaustive product." | Declare the model and check covering; generate the minimum rows | `python3 "<tmx>" covering model.json --strength t [--generate]` |
+| 3. **Property subsumption** | "This property checks everything these N examples checked." | Every example's input lies in the generator's domain, and the property's kills ⊇ the examples' kills | `python3 "<tmx>" subsumes matrix.json --by '<property>' --tests '<examples>'` |
 | 4. **Bounded-exhaustive** | "Correct for **every** input up to size k" (small-scope hypothesis) | Enumerate all inputs within the bound against the oracle | a plain loop or `itertools`; see the reference |
 | 5. **Differential vs a reference model** | "The implementation agrees with the simple model on generated inputs." Cedar-style. | A PBT comparing `impl(x) == model(x)`, with the model reviewed or proven | Hypothesis, fast-check or proptest; proof-skills `lean-model` differential testing |
 | 6. **Proof / model check** | "The property holds for all states (TLA+ at bounds) or all inputs (a Lean theorem)." | Delegate to proof-skills `formal-verify`. It handles scoping, the correspondence map, the three-config sanity pattern and the trust audit. | proof-skills (installed separately) |
@@ -68,7 +67,7 @@ Pick the weakest rung that answers the question. Cost rises as you climb.
    1. Write the property or table that should replace them (patterns in
       `../test-reduce/references/consolidation.md`).
    2. Re-collect the matrix.
-   3. Run `python3 "$T" subsumes --by '<new test>' --tests '<old cluster>'`.
+   3. Run `python3 "<tmx>" subsumes --by '<new test>' --tests '<old cluster>'`.
    4. If the verdict is `NOT SUBSUMED`, the listed mutants are exactly what the property
       misses. Strengthen the property, or keep the specific example that kills each one
       as an anchor.

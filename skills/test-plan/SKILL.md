@@ -5,6 +5,11 @@ description: Plan and write the smallest test set that adequately verifies a new
 
 # test-plan
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Incremental TDD adds one test per thought and deletes none. After a hundred changes the
 suite is a transcript of every thought anyone had. The cure is to **plan the test set
 from the behavior space before writing any test**. Then TDD writes tests *toward the
@@ -50,7 +55,7 @@ first message.
    within each class" plus the interaction strength t, which defaults to 2 and is 3 for
    critical interactions. Then run:
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py covering testing/partitions/<unit>.json --strength 2 --generate
+   python3 "<skill-dir>/../test-audit/scripts/tmx.py" covering testing/partitions/<unit>.json --strength 2 --generate
    ```
    The generated covering array is the **row budget**. Under the model's stated hypothesis,
    rows beyond it add nothing. Decision tables and state-transition models are partition
@@ -95,9 +100,9 @@ first message.
    - **Admission check.** Measure the new tests' marginal value with mutation on the changed
      source:
      ```bash
-     T=${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py
-     python -m ... $T collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
-     $T score .tmx/change.json --survivors
+     T="<skill-dir>/../test-audit/scripts/tmx.py"
+     python3 "$T" collect-pytest --src <changed module> --tests tests -o .tmx/change.json --per-line 2
+     python3 "$T" score .tmx/change.json --survivors
      ```
      Every new test should kill at least one mutant no older test kills (Article V). For
      **data-only additions**, such as a new tax region or rate row, the new literal is itself

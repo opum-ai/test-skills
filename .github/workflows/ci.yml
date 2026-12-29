@@ -30,6 +30,9 @@ jobs:
         env:
           TMX_PR_BODY: ${{ github.event.pull_request.body }}
         run: python3 skills/test-audit/scripts/tmx.py gate --policy test-policy.toml --junit report.xml --base origin/${{ github.base_ref }}
+      # A step, not a test: the suite is at its Article II ceiling and this reads skill texts only.
+      - name: Skill texts name no client-specific variable
+        run: python3 tests/check_skill_paths.py
 
   slow:
     if: github.event_name == 'schedule'

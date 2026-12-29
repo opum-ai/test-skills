@@ -5,6 +5,16 @@ description: Design or fix a CI test pipeline that stays fast and trustworthy as
 
 # test-ci
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
+`<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
+`tmx <command>`, run `python3 "<tmx>" <command>`;
+for `collect-pytest`, use the Python that runs the project's tests in place of `python3`.
+
 When agents raise the change rate, CI becomes the bottleneck. The usual responses (bigger
 runners, retries, `@skip("flaky")`) make CI slower, less trusted, or both. The DORA
 research is blunt: feedback within about 10 minutes, no tolerance for flaky tests, and "ten
@@ -15,7 +25,7 @@ This skill builds a pipeline in which:
 - the slow and uncertain parts move to tiers that don't block developers;
 - the test constitution is enforced by a machine.
 
-`T=${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py`. Templates are in `assets/`.
+Templates are in `assets/`.
 
 ## Target shape
 
@@ -74,7 +84,7 @@ This skill builds a pipeline in which:
      day's marginal-value checks have ids.
    Keep PR mutation inside the tier budget. If it cannot fit, run it only for R4+ paths.
 7. **Probation** (ADR-0003). Nightly runs `pytest` with no marker filter and JUnit output,
-   then `$T probation record --junit nightly.xml`. If any probation test failed, it opens an
+   then `python3 "<tmx>" probation record --junit nightly.xml`. If any probation test failed, it opens an
    issue: that is a regression the retained suite missed. A weekly job runs
    `probation prune --days … --min-runs …` on a branch and opens the deletion PR, which is
    never auto-merged.

@@ -8,7 +8,7 @@ projects out:
 - they **measure** existing suites with per-test mutation kill matrices;
 - they **cut** them down with machine-checked certificates that no fault detection was lost.
 
-**Status:** v0.1.0. Owned by [Opum AI](https://github.com/opum-ai), MIT licensed. It is a
+Owned by [Opum AI](https://github.com/opum-ai), MIT licensed. It is a
 companion to [proof-skills](https://github.com/opum-ai/proof-skills).
 
 ## Why

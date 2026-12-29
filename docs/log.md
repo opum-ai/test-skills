@@ -30,3 +30,4 @@
 ## release
 
 - 2026-10-22 v0.1.1 test-skills 0.1.1 ships the review-fix set on top of v0.1.0: TS-34 901f90b (lore agent profiles), TS-35 856292f (fail-closed state-file path), TS-37 4e13b8d (corrupt-base proof gaps) and TS-38 28bc34b (the gate reads policy and baseline from the gate root)
+- 2026-12-29 v0.1.2 test-skills 0.1.2 names every helper script by its skill folder, so Claude Code and Codex both find it, and runs the script with python3 (TS-44). Not yet tested in Codex with a model.

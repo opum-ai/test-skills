@@ -5,6 +5,16 @@ description: Radically shrink an existing test suite without losing fault detect
 
 # test-reduce
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
+`<tmx>` is `<skill-dir>/../test-audit/scripts/tmx.py`. Where this skill or its references write
+`tmx <command>`, run `python3 "<tmx>" <command>`;
+for `collect-pytest`, use the Python that runs the project's tests in place of `python3`.
+
 Deleting tests is easy. Deleting tests *safely* is the job. Every reduction here is backed
 by evidence a reviewer can check, and it moves in reversible stages:
 
@@ -17,8 +27,6 @@ The ordering follows the evidence. Kill-set-preserving reduction loses nothing *
 (Shi et al. 2014), but real regressions have slipped past reduced suites (up to 52% of
 failed builds in Shi et al. 2018). Tests therefore spend a probation window in the nightly
 tier before they are deleted (ADR-0003).
-
-`T=${CLAUDE_SKILL_DIR}/../test-audit/scripts/tmx.py`.
 
 ## Preconditions
 
@@ -76,10 +84,11 @@ Rewrite behavior-coupled tests while you are there:
 Delete tautologies and no-assertion tests outright. They are provably zero-signal
 (Article IV), so no probation is needed. Say so in the log.
 
-After each batch, **re-measure and compare**:
+After each batch, **re-measure and compare** (`<project-python>` is the Python that runs the project's
+tests):
 ```bash
-$T collect-pytest --src PKG --tests tests -o .tmx/after.json [same flags as the audit]
-$T compare .tmx/matrix.json .tmx/after.json      # exit 3 = something is no longer killed
+<project-python> "<tmx>" collect-pytest --src PKG --tests tests -o .tmx/after.json [same flags as the audit]
+python3 "<tmx>" compare .tmx/matrix.json .tmx/after.json      # exit 3 = something is no longer killed
 ```
 If anything is lost, the consolidation dropped a behavior. Restore the row or assertion
 that killed it. Never "fix" this by weakening the mutant set.
@@ -97,10 +106,10 @@ again.
 
 Re-run `analyze` on the consolidated matrix, then `verify`. Demote what it removes:
 ```bash
-$T analyze .tmx/after.json -o .tmx/plan2.json $(sed 's/^/--keep /' testing/protected.txt)   # exact protected ids
-$T verify .tmx/plan2.json .tmx/after.json --rerun   # empirical: the retained suite alone catches each one
-$T probation add --plan .tmx/plan2.json          # writes .test-probation.json (refuses uncovered/empty plans)
-$T probation install --conftest conftest.py      # pytest hook; marks listed tests `probation`
+python3 "<tmx>" analyze .tmx/after.json -o .tmx/plan2.json $(sed 's/^/--keep /' testing/protected.txt)   # exact protected ids
+python3 "<tmx>" verify .tmx/plan2.json .tmx/after.json --rerun   # empirical: the retained suite alone catches each one
+python3 "<tmx>" probation add --plan .tmx/plan2.json          # writes .test-probation.json (refuses uncovered/empty plans)
+python3 "<tmx>" probation install --conftest conftest.py      # pytest hook; marks listed tests `probation`
 ```
 **Demote everything the certificate removes by default, boundary and money cases included.**
 Demotion is not deletion. A probation test still runs every night, and it is deleted only
@@ -114,7 +123,7 @@ spec boundary with no mutant that separates it, or a user-facing contract someon
 keep visible. A good reason is not "it's money code": the rigor level already covers that
 through the probation window and the line certificate.
 - **PR tier:** `pytest -m "not probation"`. Speed improves immediately.
-- **Nightly:** runs everything, then `$T probation record --junit nightly.xml`.
+- **Nightly:** runs everything, then `python3 "<tmx>" probation record --junit nightly.xml`.
 - **A failing probation test is promoted back** by removing it from the list. Its failure
   is a regression the retained suite missed. Add that case as a retained test or a
   history mutant, and note it in the report.
@@ -125,8 +134,8 @@ tag/grep-based exclusion from the same list.
 ### 3. Delete: after the probation window
 
 ```bash
-$T probation status --days 14 --min-runs 20
-$T probation prune --days 14 --min-runs 20       # removes whole test functions via AST
+python3 "<tmx>" probation status --days 14 --min-runs 20
+python3 "<tmx>" probation prune --days 14 --min-runs 20       # removes whole test functions via AST
 ```
 Use the window from `test-policy.toml` `[probation]`. Shorten it only if the user
 explicitly accepts the risk, and record that in the report. `prune` deletes only whole
@@ -139,7 +148,7 @@ functions. A parametrized function with some cases due is reported under
   **original** audit matrix. That compare is the end-to-end evidence: zero lost
   obligations.
 - Ratchet the budget:
-  - write the new baseline: `$T baseline --matrix .tmx/final.json --junit junit.xml`;
+  - write the new baseline: `python3 "<tmx>" baseline --matrix .tmx/final.json --junit junit.xml`;
   - lower `max_tests` in `test-policy.toml` to the new count plus headroom, as an
     amendment with its reason.
 - Update `.tmx/findings.json` (`kind: "reduction"`) and publish the report
